@@ -47,6 +47,7 @@ class GenerateAssetsTests(unittest.TestCase):
                 self.assertNotIn("http://", without_xmlns)
                 self.assertNotIn("https://", without_xmlns)
                 self.assertNotIn("senior", lowered)
+                self.assertNotIn("mashhad", lowered)
             self.assertIn("iPadOS", (out / "banner-dark.svg").read_text(encoding="utf-8"))
             self.assertIn("iPadOS", (out / "pillars-dark.svg").read_text(encoding="utf-8"))
 
