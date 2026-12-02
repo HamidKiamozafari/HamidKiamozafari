@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img alt="Hamid Reza Kia Mozafari — Senior iOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
+    <img alt="Hamid Reza Kia Mozafari — iOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
   </picture>
 </div>
 
@@ -22,16 +22,22 @@
 
 <br />
 
-### About
+<div align="center">
+  <sub><i>Designing modular Apple-platform apps with Swift 6 strict concurrency, SwiftUI, and Clean Architecture.</i></sub>
+</div>
 
-- **Apple Platforms Specialist** — Designing and shipping production **iOS**, **tvOS**, and **macOS** applications with **Swift 6** strict concurrency and **SwiftUI** / **UIKit**.
-- **Architecture & Modularization** — Structuring multi-module codebases with **Clean Architecture**, local **Swift Packages**, protocol-driven dependency injection, and deterministic visual snapshot testing.
-- **Media & Streaming Systems** — Building resilient video/audio playback experiences using **AVFoundation**, **HLS**, and hybrid streaming pipelines, alongside full **Persian RTL** localization.
-- **Full-Stack Swift & AI Tooling** — Extending product ecosystems with **Vapor 4** backends and **Python** multi-agent developer workflows for automated PR review and reporting.
+<br />
+
+### About Me
+
+- **Apple Platforms Engineering** — Building production **iOS**, **tvOS**, and **macOS** applications with **Swift 6**, **SwiftUI**, and **UIKit**.
+- **Modular Clean Architecture** — Structuring multi-module codebases with local **Swift Packages**, protocol-driven dependency injection, and deterministic visual snapshot testing.
+- **Media & Streaming Systems** — Crafting resilient audio/video playback experiences with **AVFoundation**, **HLS**, and hybrid streaming engines, alongside full **Persian RTL** localization.
+- **Full-Stack Swift & AI Tooling** — Extending product ecosystems with **Vapor 4** APIs and **Python** multi-agent developer workflows for automated PR reviews and reporting.
 
 ---
 
-### Core Engineering Pillars
+### Engineering Pillars
 
 <div align="center">
   <picture>
@@ -43,22 +49,31 @@
 
 ---
 
-### Tech Stack & Tooling
+### Tech Stack & Ecosystem
 
-| Domain | Technologies |
-| :--- | :--- |
-| **Apple & Swift** | ![Swift](https://img.shields.io/badge/Swift_6-F05138?style=flat-square&logo=swift&logoColor=white) ![SwiftUI](https://img.shields.io/badge/SwiftUI-0A84FF?style=flat-square&logo=apple&logoColor=white) ![Xcode](https://img.shields.io/badge/Xcode-147EFB?style=flat-square&logo=xcode&logoColor=white) ![tvOS](https://img.shields.io/badge/iOS_%2F_tvOS_%2F_macOS-1D1D1F?style=flat-square&logo=apple&logoColor=white) |
-| **Architecture & QA** | ![SPM](https://img.shields.io/badge/Local_Swift_Packages-F05138?style=flat-square&logo=swift&logoColor=white) ![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-2F81F7?style=flat-square) ![SwiftLint](https://img.shields.io/badge/SwiftLint_%26_SwiftFormat-3FB950?style=flat-square) |
-| **Backend & Services** | ![Vapor](https://img.shields.io/badge/Vapor_4-00B0FF?style=flat-square&logo=swift&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black) ![Postman](https://img.shields.io/badge/REST_%26_OpenAPI-FF6C37?style=flat-square&logo=postman&logoColor=white) |
-| **Automation & Delivery** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Jira](https://img.shields.io/badge/Jira-0052CC?style=flat-square&logo=jira&logoColor=white) ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white) |
+<div align="center">
+  <img src="https://img.shields.io/badge/Swift_6-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6" />
+  <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="SwiftUI" />
+  <img src="https://img.shields.io/badge/iOS_%26_tvOS-1D1D1F?style=for-the-badge&logo=apple&logoColor=white" alt="iOS and tvOS" />
+  <img src="https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white" alt="Xcode" />
+  <img src="https://img.shields.io/badge/Vapor_4-00B0FF?style=for-the-badge&logo=swift&logoColor=white" alt="Vapor 4" />
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
+  <br />
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
+  <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
+  <img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" alt="Jira" />
+</div>
 
 ---
 
-### Public Repositories & Swift Snippets
+### Selected Public Repositories & Gists
 
 | Artifact | Focus | Link |
 | :--- | :--- | :--- |
-| **MovieSearcher** | Swift sample application for movie discovery | [Repository](https://github.com/HamidKiamozafari/MovieSearcher) |
+| **MovieSearcher** | Swift application for movie search and discovery | [Repository](https://github.com/HamidKiamozafari/MovieSearcher) |
 | **swift-persian-tools** | Swift utilities for Persian text, dates & formatting | [Fork](https://github.com/HamidKiamozafari/swift-persian-tools) |
 | **UITableView Extensions** | Reusable `UITableView` registration & dequeue helpers | [Gist](https://gist.github.com/HamidKiamozafari/9dc1431ade169a373d0d9cd7bf1ea861) |
 | **TimeZoneManager & Locales** | iOS timezone enumeration & locale identifier reference | [TimeZone](https://gist.github.com/HamidKiamozafari/ef45a16b91f071f9de3aae666a4f41c7) · [Locales](https://gist.github.com/HamidKiamozafari/3dfd5e3ea4e3a0ffdd5c117c62aea869) |

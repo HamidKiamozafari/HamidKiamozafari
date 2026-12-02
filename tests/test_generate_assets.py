@@ -46,6 +46,7 @@ class GenerateAssetsTests(unittest.TestCase):
                 without_xmlns = re.sub(r'xmlns="[^"]+"', "", content)
                 self.assertNotIn("http://", without_xmlns)
                 self.assertNotIn("https://", without_xmlns)
+                self.assertNotIn("senior", lowered)
 
     def test_snapshot_escapes_dynamic_values(self) -> None:
         metrics = GitHubMetrics(
@@ -80,6 +81,7 @@ class GenerateAssetsTests(unittest.TestCase):
         self.assertIn("prefers-color-scheme: dark", readme)
         self.assertIn("prefers-color-scheme: light", readme)
         self.assertIn("mailto:hamid.kiamozafari@gmail.com", readme)
+        self.assertNotIn("senior", readme.lower())
 
         referenced_assets = re.findall(r"assets/[a-zA-Z0-9._-]+\.svg", readme)
         self.assertGreaterEqual(len(referenced_assets), 6)

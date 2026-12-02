@@ -1,64 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Hamid Reza Kia Mozafari — Senior iOS and tvOS Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS and tvOS Engineer">
   <defs>
+    <clipPath id="banner-clip-light">
+      <rect x="0.5" y="0.5" width="899" height="267" rx="18"/>
+    </clipPath>
     <pattern id="dot-grid-light" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#EAEEEF"/>
+      <circle cx="2" cy="2" r="1.1" fill="#E6EBEF"/>
     </pattern>
+    <radialGradient id="glow-warm-light" cx="16%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#E0462E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#E0462E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-cool-light" cx="86%" cy="82%" r="52%">
+      <stop offset="0%" stop-color="#0969DA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0969DA" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="accent-line-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F05138"/>
+      <stop offset="0%" stop-color="#E0462E"/>
       <stop offset="50%" stop-color="#0969DA"/>
       <stop offset="100%" stop-color="#8250DF"/>
     </linearGradient>
   </defs>
 
-  <rect x="0.5" y="0.5" width="899" height="249" rx="16" fill="#FFFFFF" stroke="#D0D7DE"/>
-  <rect x="1" y="1" width="898" height="248" rx="15" fill="url(#dot-grid-light)" opacity="0.85"/>
-  <rect x="36" y="1" width="828" height="3" rx="1.5" fill="url(#accent-line-light)"/>
+  <g clip-path="url(#banner-clip-light)">
+    <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="#FFFFFF"/>
+    <rect x="0" y="0" width="900" height="268" fill="url(#dot-grid-light)" opacity="0.85"/>
+    <rect x="0" y="0" width="900" height="268" fill="url(#glow-warm-light)"/>
+    <rect x="0" y="0" width="900" height="268" fill="url(#glow-cool-light)"/>
+    <rect x="36" y="1" width="828" height="3" rx="1.5" fill="url(#accent-line-light)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="#D0D7DE"/>
 
   <!-- Status badge -->
-  <rect x="36" y="30" width="328" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <rect x="36" y="30" width="276" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
   <circle cx="52" cy="43" r="4.5" fill="#1A7F37">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="65" y="47" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#424A53" letter-spacing="0.4">SENIOR iOS &amp; tvOS ENGINEER · MASHHAD</text>
+  <text x="65" y="47" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#424A53" letter-spacing="0.4">iOS &amp; tvOS ENGINEER · MASHHAD</text>
 
   <!-- Headline -->
-  <text x="36" y="96" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#1F2328" letter-spacing="-0.5">Hamid Reza Kia Mozafari</text>
-  <text x="36" y="128" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#424A53">Architecting resilient Swift 6, SwiftUI &amp; tvOS products.</text>
-  <text x="36" y="152" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#656D76">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
+  <text x="36" y="100" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1F2328" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>
+  <rect x="36" y="112" width="76" height="3" rx="1.5" fill="url(#accent-line-light)"/>
+  <text x="36" y="140" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#424A53">Crafting resilient Swift 6, SwiftUI &amp; tvOS products.</text>
+  <text x="36" y="164" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#656D76">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
 
   <!-- Tech pills -->
-  <rect x="36" y="184" width="66" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="69.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Swift 6</text>
-  <rect x="110" y="184" width="68" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="144.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">SwiftUI</text>
-  <rect x="186" y="184" width="54" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="213.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">tvOS</text>
-  <rect x="248" y="184" width="88" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="292.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Clean Arch</text>
-  <rect x="344" y="184" width="70" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="379.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Vapor 4</text>
-  <rect x="422" y="184" width="66" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><text x="455.0" y="201" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Python</text>
+  <rect x="36" y="198" width="70" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="49" cy="212" r="3.2" fill="#E0462E"/><text x="58" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Swift 6</text>
+  <rect x="112" y="198" width="70" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="125" cy="212" r="3.2" fill="#0969DA"/><text x="134" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">SwiftUI</text>
+  <rect x="188" y="198" width="58" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="201" cy="212" r="3.2" fill="#1A7F37"/><text x="210" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">tvOS</text>
+  <rect x="252" y="198" width="90" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="265" cy="212" r="3.2" fill="#8250DF"/><text x="274" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Clean Arch</text>
+  <rect x="348" y="198" width="72" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="361" cy="212" r="3.2" fill="#0E7C86"/><text x="370" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Vapor 4</text>
+  <rect x="426" y="198" width="68" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="439" cy="212" r="3.2" fill="#9A6700"/><text x="448" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Python</text>
 
-  <!-- Swift code card -->
-  <rect x="526" y="28" width="338" height="194" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
-  <path d="M526 40 a12 12 0 0 1 12 -12 h314 a12 12 0 0 1 12 12 v24 h-338 z" fill="#EAEEEF"/>
-  <line x1="526" y1="64" x2="864" y2="64" stroke="#D0D7DE" stroke-width="1"/>
-  <circle cx="546" cy="46" r="5" fill="#FF5F56"/>
-  <circle cx="563" cy="46" r="5" fill="#FFBD2E"/>
-  <circle cx="580" cy="46" r="5" fill="#27C93F"/>
-  <text x="695" y="50" text-anchor="middle" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#656D76">Engineer.swift</text>
+  <!-- Swift code window -->
+  <rect x="512" y="28" width="354" height="212" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <path d="M512 42 a14 14 0 0 1 14 -14 h326 a14 14 0 0 1 14 14 v22 h-354 z" fill="#EAEFF4"/>
+  <line x1="512" y1="64" x2="866" y2="64" stroke="#D0D7DE" stroke-width="1"/>
+  <circle cx="532" cy="46" r="5" fill="#FF5F56"/>
+  <circle cx="549" cy="46" r="5" fill="#FFBD2E"/>
+  <circle cx="566" cy="46" r="5" fill="#27C93F"/>
+  <text x="689" y="50" text-anchor="middle" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#656D76">HamidKia.swift</text>
 
-  <text x="544" y="90" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">
-    <tspan fill="#CF222E">struct</tspan> <tspan fill="#0550AE">Engineer</tspan>: <tspan fill="#0550AE">Sendable</tspan> {
+  <text x="530" y="90" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">1</text>
+  <text x="530" y="112" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">2</text>
+  <text x="530" y="134" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">3</text>
+  <text x="530" y="156" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">4</text>
+  <text x="530" y="178" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">5</text>
+  <text x="530" y="200" text-anchor="end" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#656D76" opacity="0.55">6</text>
+
+  <text x="544" y="90" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
+    <tspan fill="#CF222E">struct</tspan> <tspan fill="#0550AE">HamidKia</tspan>: <tspan fill="#0550AE">Sendable</tspan> {
   </text>
-  <text x="544" y="112" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">
-    &#160;&#160;<tspan fill="#CF222E">let</tspan> handle = <tspan fill="#0A3069">"@HamidKiamozafari"</tspan>
+  <text x="544" y="112" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
+    &#160;&#160;<tspan fill="#CF222E">let</tspan> role = <tspan fill="#0A3069">"iOS &amp; tvOS Engineer"</tspan>
   </text>
-  <text x="544" y="134" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">
-    &#160;&#160;<tspan fill="#CF222E">let</tspan> platforms = [<tspan fill="#0A3069">"iOS"</tspan>, <tspan fill="#0A3069">"tvOS"</tspan>]
+  <text x="544" y="134" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
+    &#160;&#160;<tspan fill="#CF222E">let</tspan> stack = [<tspan fill="#0A3069">"Swift 6"</tspan>, <tspan fill="#0A3069">"SwiftUI"</tspan>]
   </text>
-  <text x="544" y="156" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">
-    &#160;&#160;<tspan fill="#CF222E">let</tspan> swift = <tspan fill="#0A3069">"6.0 (Strict)"</tspan>
+  <text x="544" y="156" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
+    &#160;&#160;<tspan fill="#CF222E">let</tspan> focus = <tspan fill="#0A3069">"Clean Architecture"</tspan>
   </text>
-  <text x="544" y="178" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">
-    &#160;&#160;<tspan fill="#CF222E">let</tspan> craft = <tspan fill="#0A3069">"Clean Architecture"</tspan>
+  <text x="544" y="178" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
+    &#160;&#160;<tspan fill="#CF222E">let</tspan> craft = <tspan fill="#0A3069">"Media &amp; Streaming"</tspan>
   </text>
-  <text x="544" y="200" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#424A53">}</text>
+  <text x="544" y="200" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">}</text>
   <rect x="556" y="189" width="7" height="13" rx="1.5" fill="#0969DA">
     <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
   </rect>
