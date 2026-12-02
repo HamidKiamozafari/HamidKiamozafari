@@ -1,4 +1,4 @@
-"""Tests for Aurora hero SVG asset generation and README integrity."""
+"""Tests for SVG asset generation and README integrity."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ class GenerateAssetsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp_dir:
             out = Path(tmp_dir)
             paths = generate_all_assets(out)
-            self.assertEqual(len(paths), 2)
+            self.assertEqual(len(paths), 4)
 
             for svg_path in paths:
                 content = svg_path.read_text(encoding="utf-8")
@@ -34,8 +34,9 @@ class GenerateAssetsTests(unittest.TestCase):
                 self.assertNotIn("https://", without_xmlns)
                 self.assertNotIn("senior", lowered)
                 self.assertNotIn("mashhad", lowered)
-                for platform in ("iOS", "iPadOS", "macOS", "tvOS"):
-                    self.assertIn(platform, content)
+            for platform in ("iOS", "iPadOS", "macOS", "tvOS"):
+                self.assertIn(platform, (out / "banner-dark.svg").read_text(encoding="utf-8"))
+                self.assertIn(platform, (out / "pillars-dark.svg").read_text(encoding="utf-8"))
 
     def test_readme_references_existing_assets_and_expected_sections(self) -> None:
         readme_path = REPO_ROOT / "README.md"
@@ -50,7 +51,7 @@ class GenerateAssetsTests(unittest.TestCase):
         self.assertNotIn("GitHub Snapshot", readme)
 
         referenced_assets = re.findall(r"assets/[a-zA-Z0-9._-]+\.svg", readme)
-        self.assertEqual(len(referenced_assets), 3)
+        self.assertEqual(len(referenced_assets), 6)
         for rel_path in referenced_assets:
             self.assertTrue((REPO_ROOT / rel_path).is_file(), f"Missing asset: {rel_path}")
 
