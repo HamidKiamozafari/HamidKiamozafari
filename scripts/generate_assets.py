@@ -5,11 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Iterable
 from urllib.error import URLError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
 
@@ -104,19 +105,28 @@ class GitHubMetrics:
     updated_date: str
 
 
+def _today_utc() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+
 DEFAULT_METRICS = GitHubMetrics(
     username="HamidKiamozafari",
     member_since="2020",
     public_repos=59,
     public_gists=5,
     followers=18,
-    updated_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    updated_date="",
 )
+
+
+def _fallback_metrics(username: str) -> GitHubMetrics:
+    """Build fallback metrics with the current UTC date."""
+    return replace(DEFAULT_METRICS, username=username, updated_date=_today_utc())
 
 
 def fetch_github_metrics(username: str, token: str | None = None) -> GitHubMetrics:
     """Fetch public GitHub user metrics via REST API with safe fallback."""
-    url = f"https://api.github.com/users/{username}"
+    url = f"https://api.github.com/users/{quote(username, safe='')}"
     headers = {
         "Accept": "application/vnd.github+json",
         "User-Agent": f"{username}-profile-generator",
@@ -129,14 +139,7 @@ def fetch_github_metrics(username: str, token: str | None = None) -> GitHubMetri
         with urlopen(request, timeout=10) as response:
             payload = json.loads(response.read().decode("utf-8"))
     except (URLError, TimeoutError, json.JSONDecodeError, OSError):
-        return GitHubMetrics(
-            username=username,
-            member_since=DEFAULT_METRICS.member_since,
-            public_repos=DEFAULT_METRICS.public_repos,
-            public_gists=DEFAULT_METRICS.public_gists,
-            followers=DEFAULT_METRICS.followers,
-            updated_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        )
+        return _fallback_metrics(username)
 
     created_at = str(payload.get("created_at", "2020-01-01T00:00:00Z"))
     member_since = created_at[:4] if len(created_at) >= 4 else DEFAULT_METRICS.member_since
@@ -146,7 +149,7 @@ def fetch_github_metrics(username: str, token: str | None = None) -> GitHubMetri
         public_repos=int(payload.get("public_repos", DEFAULT_METRICS.public_repos)),
         public_gists=int(payload.get("public_gists", DEFAULT_METRICS.public_gists)),
         followers=int(payload.get("followers", DEFAULT_METRICS.followers)),
-        updated_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+        updated_date=_today_utc(),
     )
 
 
@@ -256,33 +259,33 @@ def render_pillars_svg(theme: ThemePalette) -> str:
             0,
             0,
             theme.accent_swift,
-            "Apple Platforms &amp; Streaming",
+            "Apple Platforms & Streaming",
             (
-                "Production iOS, tvOS &amp; macOS applications",
-                "AVFoundation, HLS &amp; hybrid playback engines",
-                "SwiftUI, UIKit &amp; Persian RTL interfaces",
+                "Production iOS, tvOS & macOS applications",
+                "AVFoundation, HLS & hybrid playback engines",
+                "SwiftUI, UIKit & Persian RTL interfaces",
             ),
         ),
         (
             460,
             0,
             theme.accent_blue,
-            "Swift 6 &amp; Clean Architecture",
+            "Swift 6 & Clean Architecture",
             (
-                "Strict concurrency &amp; actor-safe state models",
-                "Modular local Swift Packages &amp; strict layers",
-                "Protocol-driven DI &amp; visual snapshot testing",
+                "Strict concurrency & actor-safe state models",
+                "Modular local Swift Packages & strict layers",
+                "Protocol-driven DI & visual snapshot testing",
             ),
         ),
         (
             0,
             156,
             theme.accent_green,
-            "Full-Stack Swift &amp; Backend",
+            "Full-Stack Swift & Backend",
             (
                 "Server-side Swift APIs built with Vapor 4",
-                "End-to-end type-safe models &amp; auth flows",
-                "High-reliability networking &amp; caching layers",
+                "End-to-end type-safe models & auth flows",
+                "High-reliability networking & caching layers",
             ),
         ),
         (
@@ -291,9 +294,9 @@ def render_pillars_svg(theme: ThemePalette) -> str:
             theme.accent_purple,
             "AI-Native Dev Tooling",
             (
-                "Multi-agent orchestration &amp; CLI automation",
-                "Automated PR reviews &amp; Jira task pipelines",
-                "AST-first workflows &amp; executive reporting",
+                "Multi-agent orchestration & CLI automation",
+                "Automated PR reviews & Jira task pipelines",
+                "AST-first workflows & executive reporting",
             ),
         ),
     ]
@@ -303,7 +306,7 @@ def render_pillars_svg(theme: ThemePalette) -> str:
         bullet_svg = "\n  ".join(
             f'<circle cx="{x + 26}" cy="{y + 68 + idx * 23}" r="2.5" fill="{accent}"/>'
             f'<text x="{x + 38}" y="{y + 72 + idx * 23}" font-family="{SANS_FONT}" '
-            f'font-size="13" fill="{theme.text_secondary}">{line}</text>'
+            f'font-size="13" fill="{theme.text_secondary}">{escape(line)}</text>'
             for idx, line in enumerate(bullets)
         )
         rendered_cards.append(
@@ -311,7 +314,7 @@ def render_pillars_svg(theme: ThemePalette) -> str:
             f'fill="{theme.card_bg_alt}" stroke="{theme.card_border}"/>'
             f'<rect x="{x + 20}" y="{y + 22}" width="4" height="20" rx="2" fill="{accent}"/>'
             f'<text x="{x + 34}" y="{y + 38}" font-family="{SANS_FONT}" '
-            f'font-size="16" font-weight="700" fill="{theme.text_primary}">{title}</text>\n  {bullet_svg}'
+            f'font-size="16" font-weight="700" fill="{theme.text_primary}">{escape(title)}</text>\n  {bullet_svg}'
         )
 
     cards_markup = "\n  ".join(rendered_cards)
@@ -392,14 +395,7 @@ def main() -> int:
     metrics = (
         fetch_github_metrics(args.username, token=token)
         if args.fetch_github
-        else GitHubMetrics(
-            username=args.username,
-            member_since=DEFAULT_METRICS.member_since,
-            public_repos=DEFAULT_METRICS.public_repos,
-            public_gists=DEFAULT_METRICS.public_gists,
-            followers=DEFAULT_METRICS.followers,
-            updated_date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-        )
+        else _fallback_metrics(args.username)
     )
     written = generate_all_assets(Path(args.output_dir), metrics)
     for path in written:
