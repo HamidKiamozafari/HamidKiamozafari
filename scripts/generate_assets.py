@@ -245,11 +245,11 @@ def render_banner_svg(theme: ThemePalette) -> str:
   <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="{theme.card_border}"/>
 
   <!-- Status badge -->
-  <rect x="36" y="30" width="334" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
+  <rect x="36" y="30" width="258" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
   <circle cx="52" cy="43" r="4.5" fill="{theme.accent_green}">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · tvOS ENGINEER · MASHHAD</text>
+  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · tvOS ENGINEER</text>
 
   <!-- Headline -->
   <text x="36" y="100" font-family="{SANS_FONT}" font-size="31" font-weight="700" fill="{theme.text_primary}" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>

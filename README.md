@@ -69,15 +69,22 @@
 
 ---
 
-### Selected Public Repositories & Gists
+### Top Public Repositories & Gists
 
-| Artifact | Focus | Link |
-| :--- | :--- | :--- |
-| **MovieSearcher** | Swift application for movie search and discovery | [Repository](https://github.com/HamidKiamozafari/MovieSearcher) |
-| **swift-persian-tools** | Swift utilities for Persian text, dates & formatting | [Fork](https://github.com/HamidKiamozafari/swift-persian-tools) |
-| **UITableView Extensions** | Reusable `UITableView` registration & dequeue helpers | [Gist](https://gist.github.com/HamidKiamozafari/9dc1431ade169a373d0d9cd7bf1ea861) |
-| **TimeZoneManager & Locales** | iOS timezone enumeration & locale identifier reference | [TimeZone](https://gist.github.com/HamidKiamozafari/ef45a16b91f071f9de3aae666a4f41c7) · [Locales](https://gist.github.com/HamidKiamozafari/3dfd5e3ea4e3a0ffdd5c117c62aea869) |
-| **LocalNotifications** | Clean setup wrapper for iOS local notifications | [Gist](https://gist.github.com/HamidKiamozafari/90c76d3f0b182362e220442dabe48a01) |
+| Repository / Gist | Focus | Stars | Link |
+| :--- | :--- | :--- | :--- |
+| **public-apis** | Collective list of free APIs *(fork of `public-apis/public-apis`)* | `502k+ ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/public-apis) |
+| **swift** | The Swift Programming Language *(fork of `swiftlang/swift`)* | `70.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/swift) |
+| **stats** | macOS system monitor in your menu bar *(fork of `exelban/stats`)* | `43.8k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/stats) |
+| **ShadowsocksX-NG** | macOS proxy client in Swift *(fork of `shadowsocks/ShadowsocksX-NG`)* | `32.9k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/ShadowsocksX-NG) |
+| **SwifterSwift** | 500+ native Swift extensions *(fork of `SwifterSwift/SwifterSwift`)* | `15.3k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/SwifterSwift) |
+| **FSCalendar** | Customizable iOS calendar library *(fork of `WenchaoD/FSCalendar`)* | `10.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/FSCalendar) |
+| **XcodeGen** | Swift CLI for generating Xcode projects *(fork of `yonaskolb/XcodeGen`)* | `9.0k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/XcodeGen) |
+| **Gifski** | High-quality video-to-GIF converter for Mac *(fork of `sindresorhus/Gifski`)* | `8.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/Gifski) |
+| **100DaysOfSwiftUI** | SwiftUI challenge solutions *(starred fork on profile)* | `1 ★` | [Repository](https://github.com/HamidKiamozafari/100DaysOfSwiftUI) |
+| **Analog-Clock-SwiftUI** | Analog clock built with SwiftUI *(starred fork on profile)* | `1 ★` | [Repository](https://github.com/HamidKiamozafari/Analog-Clock-SwiftUI) |
+| **UITableView Extensions** | Reusable `UITableView` registration & dequeue helpers | `Gist` | [Gist](https://gist.github.com/HamidKiamozafari/9dc1431ade169a373d0d9cd7bf1ea861) |
+| **TimeZoneManager & Locales** | iOS timezone enumeration & locale identifier reference | `Gist` | [TimeZone](https://gist.github.com/HamidKiamozafari/ef45a16b91f071f9de3aae666a4f41c7) · [Locales](https://gist.github.com/HamidKiamozafari/3dfd5e3ea4e3a0ffdd5c117c62aea869) |
 
 ---
 
