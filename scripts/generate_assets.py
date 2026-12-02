@@ -1,376 +1,145 @@
-"""Generate adaptive dark/light SVG assets for the HamidKiamozafari GitHub profile."""
+"""Generate adaptive dark/light Aurora hero SVGs for the HamidKiamozafari GitHub profile."""
 
 from __future__ import annotations
 
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterable
-from xml.sax.saxutils import escape
 
-SANS_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
+SANS_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO_FONT = "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 
 @dataclass(frozen=True)
 class ThemePalette:
-    """Color tokens for dark and light GitHub profile rendering."""
+    """Color tokens for dark and light hero rendering."""
 
     name: str
-    card_bg: str
-    card_bg_alt: str
-    card_border: str
-    grid_dot: str
-    text_primary: str
-    text_secondary: str
-    text_muted: str
-    pill_bg: str
-    pill_border: str
-    code_bg: str
-    code_header: str
-    code_keyword: str
-    code_type: str
-    code_string: str
-    accent_swift: str
-    accent_blue: str
-    accent_green: str
-    accent_purple: str
-    accent_cyan: str
-    accent_amber: str
+    bg_start: str
+    bg_end: str
+    border: str
+    eyebrow: str
+    title: str
+    subtitle: str
+    muted: str
+    wave_1_start: str
+    wave_1_end: str
+    wave_2_start: str
+    wave_2_end: str
+    wave_opacity_1: str
+    wave_opacity_2: str
     glow_opacity: str
-    badge_tint_opacity: str
 
 
 DARK_THEME = ThemePalette(
     name="dark",
-    card_bg="#0D1117",
-    card_bg_alt="#161B22",
-    card_border="#30363D",
-    grid_dot="#21262D",
-    text_primary="#F0F6FC",
-    text_secondary="#C9D1D9",
-    text_muted="#8B949E",
-    pill_bg="#161B22",
-    pill_border="#30363D",
-    code_bg="#0A0E14",
-    code_header="#151B23",
-    code_keyword="#FF7B72",
-    code_type="#79C0FF",
-    code_string="#A5D6FF",
-    accent_swift="#F05138",
-    accent_blue="#2F81F7",
-    accent_green="#3FB950",
-    accent_purple="#A371F7",
-    accent_cyan="#56D4DD",
-    accent_amber="#E3B341",
-    glow_opacity="0.14",
-    badge_tint_opacity="0.14",
+    bg_start="#090D16",
+    bg_end="#111827",
+    border="#263042",
+    eyebrow="#60A5FA",
+    title="#F8FAFC",
+    subtitle="#E2E8F0",
+    muted="#94A3B8",
+    wave_1_start="#F05138",
+    wave_1_end="#3B82F6",
+    wave_2_start="#3B82F6",
+    wave_2_end="#A855F7",
+    wave_opacity_1="0.24",
+    wave_opacity_2="0.18",
+    glow_opacity="0.18",
 )
 
 LIGHT_THEME = ThemePalette(
     name="light",
-    card_bg="#FFFFFF",
-    card_bg_alt="#F6F8FA",
-    card_border="#D0D7DE",
-    grid_dot="#E6EBEF",
-    text_primary="#1F2328",
-    text_secondary="#424A53",
-    text_muted="#656D76",
-    pill_bg="#F6F8FA",
-    pill_border="#D0D7DE",
-    code_bg="#F6F8FA",
-    code_header="#EAEFF4",
-    code_keyword="#CF222E",
-    code_type="#0550AE",
-    code_string="#0A3069",
-    accent_swift="#E0462E",
-    accent_blue="#0969DA",
-    accent_green="#1A7F37",
-    accent_purple="#8250DF",
-    accent_cyan="#0E7C86",
-    accent_amber="#9A6700",
-    glow_opacity="0.08",
-    badge_tint_opacity="0.10",
+    bg_start="#FFFFFF",
+    bg_end="#F1F5F9",
+    border="#CBD5E1",
+    eyebrow="#0969DA",
+    title="#0F172A",
+    subtitle="#334155",
+    muted="#64748B",
+    wave_1_start="#F05138",
+    wave_1_end="#2563EB",
+    wave_2_start="#2563EB",
+    wave_2_end="#7C3AED",
+    wave_opacity_1="0.16",
+    wave_opacity_2="0.12",
+    glow_opacity="0.10",
 )
 
 THEMES: tuple[ThemePalette, ...] = (DARK_THEME, LIGHT_THEME)
 
 
-def _render_pills(
-    theme: ThemePalette,
-    items: Iterable[tuple[str, int, str]],
-    start_x: int,
-    y: int,
-) -> str:
-    """Render horizontal accent-dotted pill badges inside an SVG."""
-    parts: list[str] = []
-    cursor_x = start_x
-    for label, width, dot_color in items:
-        safe_label = escape(label)
-        dot_x = cursor_x + 13
-        text_x = cursor_x + 22
-        parts.append(
-            f'<rect x="{cursor_x}" y="{y}" width="{width}" height="28" rx="14" '
-            f'fill="{theme.pill_bg}" stroke="{theme.pill_border}" stroke-width="1"/>'
-            f'<circle cx="{dot_x}" cy="{y + 14}" r="3.2" fill="{dot_color}"/>'
-            f'<text x="{text_x}" y="{y + 18}" '
-            f'font-family="{SANS_FONT}" font-size="11.5" font-weight="600" '
-            f'fill="{theme.text_secondary}">{safe_label}</text>'
-        )
-        cursor_x += width + 6
-    return "\n  ".join(parts)
-
-
-def render_banner_svg(theme: ThemePalette) -> str:
-    """Render the hero banner SVG for a specific theme."""
-    pills = _render_pills(
-        theme,
-        [
-            ("Swift 6", 66, theme.accent_swift),
-            ("SwiftUI", 66, theme.accent_blue),
-            ("iPadOS", 66, theme.accent_green),
-            ("macOS", 66, theme.accent_amber),
-            ("tvOS", 52, theme.accent_cyan),
-            ("Clean Arch", 86, theme.accent_purple),
-        ],
-        start_x=36,
-        y=198,
-    )
+def render_hero_svg(theme: ThemePalette) -> str:
+    """Render a centered, pill-free Aurora hero banner SVG."""
     sfx = theme.name
-    line_numbers = "\n  ".join(
-        f'<text x="530" y="{90 + idx * 22}" text-anchor="end" '
-        f'font-family="{MONO_FONT}" font-size="11" fill="{theme.text_muted}" opacity="0.55">{idx + 1}</text>'
-        for idx in range(6)
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, macOS, and tvOS Engineer">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Hamid Reza Kia Mozafari — Apple Platforms Engineer">
   <defs>
-    <clipPath id="banner-clip-{sfx}">
-      <rect x="0.5" y="0.5" width="899" height="267" rx="18"/>
+    <clipPath id="hero-clip-{sfx}">
+      <rect x="0.5" y="0.5" width="1199" height="299" rx="20"/>
     </clipPath>
-    <pattern id="dot-grid-{sfx}" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="{theme.grid_dot}"/>
-    </pattern>
-    <radialGradient id="glow-warm-{sfx}" cx="16%" cy="22%" r="52%">
-      <stop offset="0%" stop-color="{theme.accent_swift}" stop-opacity="{theme.glow_opacity}"/>
-      <stop offset="100%" stop-color="{theme.accent_swift}" stop-opacity="0"/>
+    <linearGradient id="bg-grad-{sfx}" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="{theme.bg_start}"/>
+      <stop offset="100%" stop-color="{theme.bg_end}"/>
+    </linearGradient>
+    <radialGradient id="top-glow-{sfx}" cx="50%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="{theme.wave_2_start}" stop-opacity="{theme.glow_opacity}"/>
+      <stop offset="100%" stop-color="{theme.wave_2_start}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glow-cool-{sfx}" cx="86%" cy="82%" r="52%">
-      <stop offset="0%" stop-color="{theme.accent_blue}" stop-opacity="{theme.glow_opacity}"/>
-      <stop offset="100%" stop-color="{theme.accent_blue}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="accent-line-{sfx}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{theme.accent_swift}"/>
-      <stop offset="50%" stop-color="{theme.accent_blue}"/>
-      <stop offset="100%" stop-color="{theme.accent_purple}"/>
+    <linearGradient id="accent-bar-{sfx}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{theme.wave_1_start}"/>
+      <stop offset="50%" stop-color="{theme.wave_1_end}"/>
+      <stop offset="100%" stop-color="{theme.wave_2_end}"/>
+    </linearGradient>
+    <linearGradient id="wave-grad-1-{sfx}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{theme.wave_1_start}" stop-opacity="{theme.wave_opacity_1}"/>
+      <stop offset="100%" stop-color="{theme.wave_1_end}" stop-opacity="{theme.wave_opacity_1}"/>
+    </linearGradient>
+    <linearGradient id="wave-grad-2-{sfx}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{theme.wave_2_start}" stop-opacity="{theme.wave_opacity_2}"/>
+      <stop offset="100%" stop-color="{theme.wave_2_end}" stop-opacity="{theme.wave_opacity_2}"/>
     </linearGradient>
   </defs>
 
-  <g clip-path="url(#banner-clip-{sfx})">
-    <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="{theme.card_bg}"/>
-    <rect x="0" y="0" width="900" height="268" fill="url(#dot-grid-{sfx})" opacity="0.85"/>
-    <rect x="0" y="0" width="900" height="268" fill="url(#glow-warm-{sfx})"/>
-    <rect x="0" y="0" width="900" height="268" fill="url(#glow-cool-{sfx})"/>
-    <rect x="36" y="1" width="828" height="3" rx="1.5" fill="url(#accent-line-{sfx})"/>
+  <g clip-path="url(#hero-clip-{sfx})">
+    <rect x="0" y="0" width="1200" height="300" fill="url(#bg-grad-{sfx})"/>
+    <rect x="0" y="0" width="1200" height="300" fill="url(#top-glow-{sfx})"/>
+
+    <!-- Layered Aurora waves -->
+    <path d="M-40,248 C220,192 430,295 700,236 C940,184 1090,256 1240,224 L1240,320 L-40,320 Z" fill="url(#wave-grad-1-{sfx})">
+      <animateTransform attributeName="transform" type="translate" values="0,0; -18,4; 0,0" dur="10s" repeatCount="indefinite"/>
+    </path>
+    <path d="M-40,266 C260,298 480,204 760,256 C980,296 1110,222 1240,246 L1240,320 L-40,320 Z" fill="url(#wave-grad-2-{sfx})">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 16,-4; 0,0" dur="12s" repeatCount="indefinite"/>
+    </path>
   </g>
-  <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="{theme.card_border}"/>
 
-  <!-- Status badge -->
-  <rect x="36" y="30" width="334" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
-  <circle cx="52" cy="43" r="4.5" fill="{theme.accent_green}">
-    <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · macOS · tvOS ENGINEER</text>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="20" fill="none" stroke="{theme.border}"/>
 
-  <!-- Headline -->
-  <text x="36" y="100" font-family="{SANS_FONT}" font-size="31" font-weight="700" fill="{theme.text_primary}" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>
-  <rect x="36" y="112" width="76" height="3" rx="1.5" fill="url(#accent-line-{sfx})"/>
-  <text x="36" y="140" font-family="{SANS_FONT}" font-size="15" font-weight="500" fill="{theme.text_secondary}">Crafting resilient iOS, iPadOS, macOS &amp; tvOS apps.</text>
-  <text x="36" y="164" font-family="{SANS_FONT}" font-size="13.5" fill="{theme.text_muted}">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
-
-  <!-- Tech pills -->
-  {pills}
-
-  <!-- Swift code window -->
-  <rect x="512" y="28" width="354" height="212" rx="14" fill="{theme.code_bg}" stroke="{theme.card_border}"/>
-  <path d="M512 42 a14 14 0 0 1 14 -14 h326 a14 14 0 0 1 14 14 v22 h-354 z" fill="{theme.code_header}"/>
-  <line x1="512" y1="64" x2="866" y2="64" stroke="{theme.card_border}" stroke-width="1"/>
-  <circle cx="532" cy="46" r="5" fill="#FF5F56"/>
-  <circle cx="549" cy="46" r="5" fill="#FFBD2E"/>
-  <circle cx="566" cy="46" r="5" fill="#27C93F"/>
-  <text x="689" y="50" text-anchor="middle" font-family="{MONO_FONT}" font-size="11.5" font-weight="600" fill="{theme.text_muted}">HamidKia.swift</text>
-
-  {line_numbers}
-
-  <text x="544" y="90" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    <tspan fill="{theme.code_keyword}">struct</tspan> <tspan fill="{theme.code_type}">HamidKia</tspan>: <tspan fill="{theme.code_type}">Sendable</tspan> {{
-  </text>
-  <text x="544" y="112" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> role = <tspan fill="{theme.code_string}">"iOS · iPadOS · macOS · tvOS"</tspan>
-  </text>
-  <text x="544" y="134" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> stack = [<tspan fill="{theme.code_string}">"Swift 6"</tspan>, <tspan fill="{theme.code_string}">"SwiftUI"</tspan>]
-  </text>
-  <text x="544" y="156" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> focus = <tspan fill="{theme.code_string}">"Clean Architecture"</tspan>
-  </text>
-  <text x="544" y="178" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> craft = <tspan fill="{theme.code_string}">"Media &amp; Streaming"</tspan>
-  </text>
-  <text x="544" y="200" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">}}</text>
-  <rect x="556" y="189" width="7" height="13" rx="1.5" fill="{theme.accent_blue}">
-    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
-  </rect>
-</svg>
-"""
-
-
-def _pillar_icon(icon_name: str, ox: int, oy: int, color: str) -> str:
-    """Return crisp 20x20 inline SVG icon paths positioned inside a 36x36 badge."""
-    if icon_name == "tv":
-        return (
-            f'<rect x="{ox + 7}" y="{oy + 9}" width="22" height="15" rx="2.5" '
-            f'fill="none" stroke="{color}" stroke-width="1.8"/>'
-            f'<line x1="{ox + 13}" y1="{oy + 27}" x2="{ox + 23}" y2="{oy + 27}" '
-            f'stroke="{color}" stroke-width="1.8" stroke-linecap="round"/>'
-            f'<polygon points="{ox + 16},{oy + 13} {ox + 21},{oy + 16.5} {ox + 16},{oy + 20}" '
-            f'fill="{color}"/>'
-        )
-    if icon_name == "layers":
-        return (
-            f'<polygon points="{ox + 18},{oy + 8} {ox + 28},{oy + 13} {ox + 18},{oy + 18} {ox + 8},{oy + 13}" '
-            f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linejoin="round"/>'
-            f'<polyline points="{ox + 8},{oy + 18} {ox + 18},{oy + 23} {ox + 28},{oy + 18}" '
-            f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<polyline points="{ox + 8},{oy + 23} {ox + 18},{oy + 28} {ox + 28},{oy + 23}" '
-            f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
-        )
-    if icon_name == "server":
-        return (
-            f'<rect x="{ox + 8}" y="{oy + 9}" width="20" height="7" rx="2" '
-            f'fill="none" stroke="{color}" stroke-width="1.8"/>'
-            f'<rect x="{ox + 8}" y="{oy + 20}" width="20" height="7" rx="2" '
-            f'fill="none" stroke="{color}" stroke-width="1.8"/>'
-            f'<circle cx="{ox + 12.5}" cy="{oy + 12.5}" r="1.2" fill="{color}"/>'
-            f'<circle cx="{ox + 12.5}" cy="{oy + 23.5}" r="1.2" fill="{color}"/>'
-        )
-    return (
-        f'<circle cx="{ox + 18}" cy="{oy + 11}" r="2.5" fill="none" stroke="{color}" stroke-width="1.8"/>'
-        f'<circle cx="{ox + 11}" cy="{oy + 24}" r="2.5" fill="none" stroke="{color}" stroke-width="1.8"/>'
-        f'<circle cx="{ox + 25}" cy="{oy + 24}" r="2.5" fill="none" stroke="{color}" stroke-width="1.8"/>'
-        f'<line x1="{ox + 16.5}" y1="{oy + 13.2}" x2="{ox + 12.5}" y2="{oy + 21.5}" '
-        f'stroke="{color}" stroke-width="1.6"/>'
-        f'<line x1="{ox + 19.5}" y1="{oy + 13.2}" x2="{ox + 23.5}" y2="{oy + 21.5}" '
-        f'stroke="{color}" stroke-width="1.6"/>'
-    )
-
-
-def render_pillars_svg(theme: ThemePalette) -> str:
-    """Render the 2x2 Engineering Pillars Bento grid SVG."""
-    cards = [
-        (
-            0,
-            0,
-            theme.accent_swift,
-            "tv",
-            "Apple Platforms & Streaming",
-            "iOS · iPadOS · tvOS · macOS",
-            (
-                "Production Apple-ecosystem media & consumer apps",
-                "AVFoundation, HLS & hybrid playback pipelines",
-                "SwiftUI, UIKit & native Persian RTL interfaces",
-            ),
-        ),
-        (
-            460,
-            0,
-            theme.accent_blue,
-            "layers",
-            "Swift 6 & Clean Architecture",
-            "STRICT CONCURRENCY · SPM",
-            (
-                "Actor-safe state models & zero data-race migration",
-                "Modular local Swift Packages & strict boundaries",
-                "Protocol-driven DI & deterministic snapshot tests",
-            ),
-        ),
-        (
-            0,
-            168,
-            theme.accent_green,
-            "server",
-            "Full-Stack Swift & Backend",
-            "VAPOR 4 · REST · CACHE",
-            (
-                "Server-side Swift APIs built with Vapor 4",
-                "End-to-end type-safe models & auth flows",
-                "Resilient networking, offline sync & caching",
-            ),
-        ),
-        (
-            460,
-            168,
-            theme.accent_purple,
-            "agents",
-            "AI-Native Dev Tooling",
-            "PYTHON · AUTOMATION · CI",
-            (
-                "Multi-agent orchestration & CLI developer tools",
-                "Automated PR reviews & Jira release pipelines",
-                "AST-first workflows & executive delivery reports",
-            ),
-        ),
-    ]
-
-    rendered_cards: list[str] = []
-    for x, y, accent, icon_name, title, subtitle, bullets in cards:
-        icon_ox = x + 20
-        icon_oy = y + 20
-        bullet_svg = "\n  ".join(
-            f'<circle cx="{x + 26}" cy="{y + 84 + idx * 23}" r="2.4" fill="{accent}"/>'
-            f'<text x="{x + 38}" y="{y + 88 + idx * 23}" font-family="{SANS_FONT}" '
-            f'font-size="12.8" fill="{theme.text_secondary}">{escape(line)}</text>'
-            for idx, line in enumerate(bullets)
-        )
-        rendered_cards.append(
-            f'<rect x="{x + 0.5}" y="{y + 0.5}" width="439" height="149" rx="16" '
-            f'fill="{theme.card_bg_alt}" stroke="{theme.card_border}"/>'
-            f'<rect x="{x + 24}" y="{y + 1}" width="392" height="2" rx="1" fill="{accent}" opacity="0.75"/>'
-            f'<rect x="{icon_ox}" y="{icon_oy}" width="36" height="36" rx="10" '
-            f'fill="{accent}" fill-opacity="{theme.badge_tint_opacity}" stroke="{accent}" stroke-opacity="0.35"/>'
-            f'{_pillar_icon(icon_name, icon_ox, icon_oy, accent)}'
-            f'<text x="{x + 68}" y="{y + 35}" font-family="{SANS_FONT}" '
-            f'font-size="15.5" font-weight="700" fill="{theme.text_primary}">{escape(title)}</text>'
-            f'<text x="{x + 68}" y="{y + 52}" font-family="{MONO_FONT}" '
-            f'font-size="10.5" font-weight="600" fill="{accent}" letter-spacing="0.6">{escape(subtitle)}</text>\n  {bullet_svg}'
-        )
-
-    cards_markup = "\n  ".join(rendered_cards)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="318" viewBox="0 0 900 318" role="img" aria-label="Core Engineering Pillars">
-  {cards_markup}
+  <!-- Centered editorial typography -->
+  <text x="600" y="76" text-anchor="middle" font-family="{MONO_FONT}" font-size="13" font-weight="600" fill="{theme.eyebrow}" letter-spacing="4.2">APPLE PLATFORMS ENGINEER</text>
+  <text x="600" y="134" text-anchor="middle" font-family="{SANS_FONT}" font-size="46" font-weight="800" fill="{theme.title}" letter-spacing="-0.8">Hamid Reza Kia Mozafari</text>
+  <rect x="536" y="152" width="128" height="3.5" rx="1.75" fill="url(#accent-bar-{sfx})"/>
+  <text x="600" y="190" text-anchor="middle" font-family="{SANS_FONT}" font-size="20" font-weight="600" fill="{theme.subtitle}" letter-spacing="0.4">iOS  ·  iPadOS  ·  macOS  ·  tvOS</text>
+  <text x="600" y="224" text-anchor="middle" font-family="{MONO_FONT}" font-size="13.5" fill="{theme.muted}" letter-spacing="0.4">Swift 6  ·  SwiftUI  ·  Clean Architecture  ·  Vapor 4  ·  AI Tooling</text>
 </svg>
 """
 
 
 def generate_all_assets(output_dir: Path) -> list[Path]:
-    """Write all dark and light SVG assets to output_dir and return generated paths."""
+    """Write dark and light hero SVG assets to output_dir and return paths."""
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     for theme in THEMES:
-        files = {
-            f"banner-{theme.name}.svg": render_banner_svg(theme),
-            f"pillars-{theme.name}.svg": render_pillars_svg(theme),
-        }
-        for filename, content in files.items():
-            target = output_dir / filename
-            target.write_text(content, encoding="utf-8")
-            written.append(target)
+        target = output_dir / f"hero-{theme.name}.svg"
+        target.write_text(render_hero_svg(theme), encoding="utf-8")
+        written.append(target)
     return written
 
 
 def main() -> int:
-    """CLI entrypoint for generating GitHub profile SVG assets."""
-    parser = argparse.ArgumentParser(description="Generate adaptive GitHub profile SVGs.")
+    """CLI entrypoint for generating GitHub profile hero SVGs."""
+    parser = argparse.ArgumentParser(description="Generate adaptive GitHub profile hero SVGs.")
     parser.add_argument("--output-dir", default="assets", help="Output directory for SVG files.")
     args = parser.parse_args()
 
