@@ -3,15 +3,9 @@
 from __future__ import annotations
 
 import argparse
-import json
-import os
-from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
-from urllib.error import URLError
-from urllib.parse import quote
-from urllib.request import Request, urlopen
 from xml.sax.saxutils import escape
 
 SANS_FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -43,7 +37,6 @@ class ThemePalette:
     accent_purple: str
     accent_cyan: str
     accent_amber: str
-    divider: str
     glow_opacity: str
     badge_tint_opacity: str
 
@@ -70,7 +63,6 @@ DARK_THEME = ThemePalette(
     accent_purple="#A371F7",
     accent_cyan="#56D4DD",
     accent_amber="#E3B341",
-    divider="#21262D",
     glow_opacity="0.14",
     badge_tint_opacity="0.14",
 )
@@ -97,72 +89,11 @@ LIGHT_THEME = ThemePalette(
     accent_purple="#8250DF",
     accent_cyan="#0E7C86",
     accent_amber="#9A6700",
-    divider="#D8DEE4",
     glow_opacity="0.08",
     badge_tint_opacity="0.10",
 )
 
 THEMES: tuple[ThemePalette, ...] = (DARK_THEME, LIGHT_THEME)
-
-
-@dataclass(frozen=True)
-class GitHubMetrics:
-    """Verified public GitHub profile telemetry."""
-
-    username: str
-    member_since: str
-    public_repos: int
-    public_gists: int
-    followers: int
-    updated_date: str
-
-
-def _today_utc() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-
-DEFAULT_METRICS = GitHubMetrics(
-    username="HamidKiamozafari",
-    member_since="2020",
-    public_repos=59,
-    public_gists=5,
-    followers=18,
-    updated_date="",
-)
-
-
-def _fallback_metrics(username: str) -> GitHubMetrics:
-    """Build fallback metrics with the current UTC date."""
-    return replace(DEFAULT_METRICS, username=username, updated_date=_today_utc())
-
-
-def fetch_github_metrics(username: str, token: str | None = None) -> GitHubMetrics:
-    """Fetch public GitHub user metrics via REST API with safe fallback."""
-    url = f"https://api.github.com/users/{quote(username, safe='')}"
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "User-Agent": f"{username}-profile-generator",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
-    request = Request(url, headers=headers)
-    try:
-        with urlopen(request, timeout=10) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except (URLError, TimeoutError, json.JSONDecodeError, OSError):
-        return _fallback_metrics(username)
-
-    created_at = str(payload.get("created_at", "2020-01-01T00:00:00Z"))
-    member_since = created_at[:4] if len(created_at) >= 4 else DEFAULT_METRICS.member_since
-    return GitHubMetrics(
-        username=str(payload.get("login", username)),
-        member_since=member_since,
-        public_repos=int(payload.get("public_repos", DEFAULT_METRICS.public_repos)),
-        public_gists=int(payload.get("public_gists", DEFAULT_METRICS.public_gists)),
-        followers=int(payload.get("followers", DEFAULT_METRICS.followers)),
-        updated_date=_today_utc(),
-    )
 
 
 def _render_pills(
@@ -195,12 +126,12 @@ def render_banner_svg(theme: ThemePalette) -> str:
     pills = _render_pills(
         theme,
         [
-            ("Swift 6", 68, theme.accent_swift),
-            ("SwiftUI", 68, theme.accent_blue),
-            ("iPadOS", 70, theme.accent_green),
-            ("tvOS", 56, theme.accent_cyan),
-            ("Clean Arch", 88, theme.accent_purple),
-            ("Vapor 4", 70, theme.accent_amber),
+            ("Swift 6", 66, theme.accent_swift),
+            ("SwiftUI", 66, theme.accent_blue),
+            ("iPadOS", 66, theme.accent_green),
+            ("macOS", 66, theme.accent_amber),
+            ("tvOS", 52, theme.accent_cyan),
+            ("Clean Arch", 86, theme.accent_purple),
         ],
         start_x=36,
         y=198,
@@ -212,7 +143,7 @@ def render_banner_svg(theme: ThemePalette) -> str:
         for idx in range(6)
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, and tvOS Engineer">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, macOS, and tvOS Engineer">
   <defs>
     <clipPath id="banner-clip-{sfx}">
       <rect x="0.5" y="0.5" width="899" height="267" rx="18"/>
@@ -245,16 +176,16 @@ def render_banner_svg(theme: ThemePalette) -> str:
   <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="{theme.card_border}"/>
 
   <!-- Status badge -->
-  <rect x="36" y="30" width="258" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
+  <rect x="36" y="30" width="334" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
   <circle cx="52" cy="43" r="4.5" fill="{theme.accent_green}">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · tvOS ENGINEER</text>
+  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · macOS · tvOS ENGINEER</text>
 
   <!-- Headline -->
   <text x="36" y="100" font-family="{SANS_FONT}" font-size="31" font-weight="700" fill="{theme.text_primary}" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>
   <rect x="36" y="112" width="76" height="3" rx="1.5" fill="url(#accent-line-{sfx})"/>
-  <text x="36" y="140" font-family="{SANS_FONT}" font-size="15" font-weight="500" fill="{theme.text_secondary}">Crafting resilient iOS, iPadOS, tvOS &amp; SwiftUI apps.</text>
+  <text x="36" y="140" font-family="{SANS_FONT}" font-size="15" font-weight="500" fill="{theme.text_secondary}">Crafting resilient iOS, iPadOS, macOS &amp; tvOS apps.</text>
   <text x="36" y="164" font-family="{SANS_FONT}" font-size="13.5" fill="{theme.text_muted}">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
 
   <!-- Tech pills -->
@@ -275,7 +206,7 @@ def render_banner_svg(theme: ThemePalette) -> str:
     <tspan fill="{theme.code_keyword}">struct</tspan> <tspan fill="{theme.code_type}">HamidKia</tspan>: <tspan fill="{theme.code_type}">Sendable</tspan> {{
   </text>
   <text x="544" y="112" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> role = <tspan fill="{theme.code_string}">"iOS, iPadOS &amp; tvOS"</tspan>
+    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> role = <tspan fill="{theme.code_string}">"iOS · iPadOS · macOS · tvOS"</tspan>
   </text>
   <text x="544" y="134" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
     &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> stack = [<tspan fill="{theme.code_string}">"Swift 6"</tspan>, <tspan fill="{theme.code_string}">"SwiftUI"</tspan>]
@@ -421,43 +352,7 @@ def render_pillars_svg(theme: ThemePalette) -> str:
 """
 
 
-def render_snapshot_svg(theme: ThemePalette, metrics: GitHubMetrics) -> str:
-    """Render the live GitHub telemetry snapshot card."""
-    columns = [
-        ("ACTIVE SINCE", metrics.member_since, theme.accent_swift),
-        ("PUBLIC REPOS", str(metrics.public_repos), theme.accent_blue),
-        ("PUBLIC GISTS", str(metrics.public_gists), theme.accent_green),
-        ("FOLLOWERS", str(metrics.followers), theme.accent_purple),
-    ]
-
-    tile_svg: list[str] = []
-    for idx, (label, value, accent) in enumerate(columns):
-        tile_x = 16 + idx * 220
-        center_x = tile_x + 104
-        tile_svg.append(
-            f'<rect x="{tile_x}" y="16" width="208" height="80" rx="12" '
-            f'fill="{theme.card_bg}" stroke="{theme.card_border}"/>'
-            f'<rect x="{tile_x + 44}" y="16" width="120" height="2.5" rx="1.25" fill="{accent}" opacity="0.85"/>'
-            f'<text x="{center_x}" y="42" text-anchor="middle" font-family="{MONO_FONT}" '
-            f'font-size="10.5" font-weight="600" fill="{theme.text_muted}" letter-spacing="0.9">{escape(label)}</text>'
-            f'<text x="{center_x}" y="77" text-anchor="middle" font-family="{SANS_FONT}" '
-            f'font-size="27" font-weight="700" fill="{accent}">{escape(value)}</text>'
-        )
-
-    tiles_markup = "\n  ".join(tile_svg)
-    footer_text = escape(
-        f"Live GitHub Telemetry · @{metrics.username} · Updated {metrics.updated_date}"
-    )
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="134" viewBox="0 0 900 134" role="img" aria-label="GitHub Live Telemetry">
-  <rect x="0.5" y="0.5" width="899" height="133" rx="16" fill="{theme.card_bg_alt}" stroke="{theme.card_border}"/>
-  {tiles_markup}
-  <text x="450" y="118" text-anchor="middle" font-family="{MONO_FONT}" font-size="10.5" fill="{theme.text_muted}">{footer_text}</text>
-</svg>
-"""
-
-
-def generate_all_assets(output_dir: Path, metrics: GitHubMetrics) -> list[Path]:
+def generate_all_assets(output_dir: Path) -> list[Path]:
     """Write all dark and light SVG assets to output_dir and return generated paths."""
     output_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
@@ -465,7 +360,6 @@ def generate_all_assets(output_dir: Path, metrics: GitHubMetrics) -> list[Path]:
         files = {
             f"banner-{theme.name}.svg": render_banner_svg(theme),
             f"pillars-{theme.name}.svg": render_pillars_svg(theme),
-            f"snapshot-{theme.name}.svg": render_snapshot_svg(theme, metrics),
         }
         for filename, content in files.items():
             target = output_dir / filename
@@ -477,23 +371,10 @@ def generate_all_assets(output_dir: Path, metrics: GitHubMetrics) -> list[Path]:
 def main() -> int:
     """CLI entrypoint for generating GitHub profile SVG assets."""
     parser = argparse.ArgumentParser(description="Generate adaptive GitHub profile SVGs.")
-    parser.add_argument("--username", default="HamidKiamozafari", help="GitHub login handle.")
     parser.add_argument("--output-dir", default="assets", help="Output directory for SVG files.")
-    parser.add_argument(
-        "--fetch-github",
-        action="store_true",
-        help="Fetch live profile metrics from GitHub REST API.",
-    )
     args = parser.parse_args()
 
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    metrics = (
-        fetch_github_metrics(args.username, token=token)
-        if args.fetch_github
-        else _fallback_metrics(args.username)
-    )
-    written = generate_all_assets(Path(args.output_dir), metrics)
-    for path in written:
+    for path in generate_all_assets(Path(args.output_dir)):
         print(f"Generated {path}")
     return 0
 

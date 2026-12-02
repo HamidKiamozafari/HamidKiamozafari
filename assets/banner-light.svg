@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, and tvOS Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, macOS, and tvOS Engineer">
   <defs>
     <clipPath id="banner-clip-light">
       <rect x="0.5" y="0.5" width="899" height="267" rx="18"/>
@@ -31,25 +31,25 @@
   <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="#D0D7DE"/>
 
   <!-- Status badge -->
-  <rect x="36" y="30" width="258" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <rect x="36" y="30" width="334" height="26" rx="13" fill="#F6F8FA" stroke="#D0D7DE"/>
   <circle cx="52" cy="43" r="4.5" fill="#1A7F37">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="65" y="47" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#424A53" letter-spacing="0.4">iOS · iPadOS · tvOS ENGINEER</text>
+  <text x="65" y="47" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#424A53" letter-spacing="0.4">iOS · iPadOS · macOS · tvOS ENGINEER</text>
 
   <!-- Headline -->
   <text x="36" y="100" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#1F2328" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>
   <rect x="36" y="112" width="76" height="3" rx="1.5" fill="url(#accent-line-light)"/>
-  <text x="36" y="140" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#424A53">Crafting resilient iOS, iPadOS, tvOS &amp; SwiftUI apps.</text>
+  <text x="36" y="140" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#424A53">Crafting resilient iOS, iPadOS, macOS &amp; tvOS apps.</text>
   <text x="36" y="164" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#656D76">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
 
   <!-- Tech pills -->
-  <rect x="36" y="198" width="68" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="49" cy="212" r="3.2" fill="#E0462E"/><text x="58" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Swift 6</text>
-  <rect x="110" y="198" width="68" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="123" cy="212" r="3.2" fill="#0969DA"/><text x="132" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">SwiftUI</text>
-  <rect x="184" y="198" width="70" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="197" cy="212" r="3.2" fill="#1A7F37"/><text x="206" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">iPadOS</text>
-  <rect x="260" y="198" width="56" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="273" cy="212" r="3.2" fill="#0E7C86"/><text x="282" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">tvOS</text>
-  <rect x="322" y="198" width="88" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="335" cy="212" r="3.2" fill="#8250DF"/><text x="344" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Clean Arch</text>
-  <rect x="416" y="198" width="70" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="429" cy="212" r="3.2" fill="#9A6700"/><text x="438" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Vapor 4</text>
+  <rect x="36" y="198" width="66" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="49" cy="212" r="3.2" fill="#E0462E"/><text x="58" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Swift 6</text>
+  <rect x="108" y="198" width="66" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="121" cy="212" r="3.2" fill="#0969DA"/><text x="130" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">SwiftUI</text>
+  <rect x="180" y="198" width="66" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="193" cy="212" r="3.2" fill="#1A7F37"/><text x="202" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">iPadOS</text>
+  <rect x="252" y="198" width="66" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="265" cy="212" r="3.2" fill="#9A6700"/><text x="274" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">macOS</text>
+  <rect x="324" y="198" width="52" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="337" cy="212" r="3.2" fill="#0E7C86"/><text x="346" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">tvOS</text>
+  <rect x="382" y="198" width="86" height="28" rx="14" fill="#F6F8FA" stroke="#D0D7DE" stroke-width="1"/><circle cx="395" cy="212" r="3.2" fill="#8250DF"/><text x="404" y="216" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#424A53">Clean Arch</text>
 
   <!-- Swift code window -->
   <rect x="512" y="28" width="354" height="212" rx="14" fill="#F6F8FA" stroke="#D0D7DE"/>
@@ -71,7 +71,7 @@
     <tspan fill="#CF222E">struct</tspan> <tspan fill="#0550AE">HamidKia</tspan>: <tspan fill="#0550AE">Sendable</tspan> {
   </text>
   <text x="544" y="112" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
-    &#160;&#160;<tspan fill="#CF222E">let</tspan> role = <tspan fill="#0A3069">"iOS, iPadOS &amp; tvOS"</tspan>
+    &#160;&#160;<tspan fill="#CF222E">let</tspan> role = <tspan fill="#0A3069">"iOS · iPadOS · macOS · tvOS"</tspan>
   </text>
   <text x="544" y="134" font-family="'SF Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.8" fill="#424A53">
     &#160;&#160;<tspan fill="#CF222E">let</tspan> stack = [<tspan fill="#0A3069">"Swift 6"</tspan>, <tspan fill="#0A3069">"SwiftUI"</tspan>]

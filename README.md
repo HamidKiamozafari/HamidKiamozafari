@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img alt="Hamid Reza Kia Mozafari — iOS, iPadOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
+    <img alt="Hamid Reza Kia Mozafari — iOS, iPadOS, macOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
   </picture>
 </div>
 
@@ -54,7 +54,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Swift_6-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="SwiftUI" />
-  <img src="https://img.shields.io/badge/iOS_%2F_iPadOS_%2F_tvOS-1D1D1F?style=for-the-badge&logo=apple&logoColor=white" alt="iOS, iPadOS and tvOS" />
+  <img src="https://img.shields.io/badge/iOS_%2F_iPadOS_%2F_macOS_%2F_tvOS-1D1D1F?style=for-the-badge&logo=apple&logoColor=white" alt="iOS, iPadOS, macOS and tvOS" />
   <img src="https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white" alt="Xcode" />
   <img src="https://img.shields.io/badge/Vapor_4-00B0FF?style=for-the-badge&logo=swift&logoColor=white" alt="Vapor 4" />
   <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />
@@ -65,35 +65,4 @@
   <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
   <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
   <img src="https://img.shields.io/badge/Jira-0052CC?style=for-the-badge&logo=jira&logoColor=white" alt="Jira" />
-</div>
-
----
-
-### Top Public Repositories & Gists
-
-| Repository / Gist | Focus | Stars | Link |
-| :--- | :--- | :--- | :--- |
-| **public-apis** | Collective list of free APIs *(fork of `public-apis/public-apis`)* | `502k+ ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/public-apis) |
-| **swift** | The Swift Programming Language *(fork of `swiftlang/swift`)* | `70.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/swift) |
-| **stats** | macOS system monitor in your menu bar *(fork of `exelban/stats`)* | `43.8k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/stats) |
-| **ShadowsocksX-NG** | macOS proxy client in Swift *(fork of `shadowsocks/ShadowsocksX-NG`)* | `32.9k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/ShadowsocksX-NG) |
-| **SwifterSwift** | 500+ native Swift extensions *(fork of `SwifterSwift/SwifterSwift`)* | `15.3k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/SwifterSwift) |
-| **FSCalendar** | Customizable iOS calendar library *(fork of `WenchaoD/FSCalendar`)* | `10.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/FSCalendar) |
-| **XcodeGen** | Swift CLI for generating Xcode projects *(fork of `yonaskolb/XcodeGen`)* | `9.0k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/XcodeGen) |
-| **Gifski** | High-quality video-to-GIF converter for Mac *(fork of `sindresorhus/Gifski`)* | `8.6k ★` *(upstream)* | [Repository](https://github.com/HamidKiamozafari/Gifski) |
-| **100DaysOfSwiftUI** | SwiftUI challenge solutions *(starred fork on profile)* | `1 ★` | [Repository](https://github.com/HamidKiamozafari/100DaysOfSwiftUI) |
-| **Analog-Clock-SwiftUI** | Analog clock built with SwiftUI *(starred fork on profile)* | `1 ★` | [Repository](https://github.com/HamidKiamozafari/Analog-Clock-SwiftUI) |
-| **UITableView Extensions** | Reusable `UITableView` registration & dequeue helpers | `Gist` | [Gist](https://gist.github.com/HamidKiamozafari/9dc1431ade169a373d0d9cd7bf1ea861) |
-| **TimeZoneManager & Locales** | iOS timezone enumeration & locale identifier reference | `Gist` | [TimeZone](https://gist.github.com/HamidKiamozafari/ef45a16b91f071f9de3aae666a4f41c7) · [Locales](https://gist.github.com/HamidKiamozafari/3dfd5e3ea4e3a0ffdd5c117c62aea869) |
-
----
-
-### GitHub Snapshot
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/snapshot-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/snapshot-light.svg" />
-    <img alt="GitHub Live Telemetry" src="assets/snapshot-dark.svg" width="100%" />
-  </picture>
 </div>
