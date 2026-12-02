@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
-    <img alt="Hamid Reza Kia Mozafari — iOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
+    <img alt="Hamid Reza Kia Mozafari — iOS, iPadOS &amp; tvOS Engineer" src="assets/banner-dark.svg" width="100%" />
   </picture>
 </div>
 
@@ -30,7 +30,7 @@
 
 ### About Me
 
-- **Apple Platforms Engineering** — Building production **iOS**, **tvOS**, and **macOS** applications with **Swift 6**, **SwiftUI**, and **UIKit**.
+- **Apple Platforms Engineering** — Building production **iOS**, **iPadOS**, **tvOS**, and **macOS** applications with **Swift 6**, **SwiftUI**, and **UIKit**.
 - **Modular Clean Architecture** — Structuring multi-module codebases with local **Swift Packages**, protocol-driven dependency injection, and deterministic visual snapshot testing.
 - **Media & Streaming Systems** — Crafting resilient audio/video playback experiences with **AVFoundation**, **HLS**, and hybrid streaming engines, alongside full **Persian RTL** localization.
 - **Full-Stack Swift & AI Tooling** — Extending product ecosystems with **Vapor 4** APIs and **Python** multi-agent developer workflows for automated PR reviews and reporting.
@@ -54,7 +54,7 @@
 <div align="center">
   <img src="https://img.shields.io/badge/Swift_6-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6" />
   <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=for-the-badge&logo=apple&logoColor=white" alt="SwiftUI" />
-  <img src="https://img.shields.io/badge/iOS_%26_tvOS-1D1D1F?style=for-the-badge&logo=apple&logoColor=white" alt="iOS and tvOS" />
+  <img src="https://img.shields.io/badge/iOS_%2F_iPadOS_%2F_tvOS-1D1D1F?style=for-the-badge&logo=apple&logoColor=white" alt="iOS, iPadOS and tvOS" />
   <img src="https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white" alt="Xcode" />
   <img src="https://img.shields.io/badge/Vapor_4-00B0FF?style=for-the-badge&logo=swift&logoColor=white" alt="Vapor 4" />
   <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" alt="Firebase" />

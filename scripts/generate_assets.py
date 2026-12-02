@@ -195,12 +195,12 @@ def render_banner_svg(theme: ThemePalette) -> str:
     pills = _render_pills(
         theme,
         [
-            ("Swift 6", 70, theme.accent_swift),
-            ("SwiftUI", 70, theme.accent_blue),
-            ("tvOS", 58, theme.accent_green),
-            ("Clean Arch", 90, theme.accent_purple),
-            ("Vapor 4", 72, theme.accent_cyan),
-            ("Python", 68, theme.accent_amber),
+            ("Swift 6", 68, theme.accent_swift),
+            ("SwiftUI", 68, theme.accent_blue),
+            ("iPadOS", 70, theme.accent_green),
+            ("tvOS", 56, theme.accent_cyan),
+            ("Clean Arch", 88, theme.accent_purple),
+            ("Vapor 4", 70, theme.accent_amber),
         ],
         start_x=36,
         y=198,
@@ -212,7 +212,7 @@ def render_banner_svg(theme: ThemePalette) -> str:
         for idx in range(6)
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS and tvOS Engineer">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-label="Hamid Reza Kia Mozafari — iOS, iPadOS, and tvOS Engineer">
   <defs>
     <clipPath id="banner-clip-{sfx}">
       <rect x="0.5" y="0.5" width="899" height="267" rx="18"/>
@@ -245,16 +245,16 @@ def render_banner_svg(theme: ThemePalette) -> str:
   <rect x="0.5" y="0.5" width="899" height="267" rx="18" fill="none" stroke="{theme.card_border}"/>
 
   <!-- Status badge -->
-  <rect x="36" y="30" width="276" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
+  <rect x="36" y="30" width="334" height="26" rx="13" fill="{theme.pill_bg}" stroke="{theme.pill_border}"/>
   <circle cx="52" cy="43" r="4.5" fill="{theme.accent_green}">
     <animate attributeName="opacity" values="1;0.35;1" dur="2.4s" repeatCount="indefinite"/>
   </circle>
-  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS &amp; tvOS ENGINEER · MASHHAD</text>
+  <text x="65" y="47" font-family="{MONO_FONT}" font-size="11" font-weight="600" fill="{theme.text_secondary}" letter-spacing="0.4">iOS · iPadOS · tvOS ENGINEER · MASHHAD</text>
 
   <!-- Headline -->
   <text x="36" y="100" font-family="{SANS_FONT}" font-size="31" font-weight="700" fill="{theme.text_primary}" letter-spacing="-0.6">Hamid Reza Kia Mozafari</text>
   <rect x="36" y="112" width="76" height="3" rx="1.5" fill="url(#accent-line-{sfx})"/>
-  <text x="36" y="140" font-family="{SANS_FONT}" font-size="15" font-weight="500" fill="{theme.text_secondary}">Crafting resilient Swift 6, SwiftUI &amp; tvOS products.</text>
+  <text x="36" y="140" font-family="{SANS_FONT}" font-size="15" font-weight="500" fill="{theme.text_secondary}">Crafting resilient iOS, iPadOS, tvOS &amp; SwiftUI apps.</text>
   <text x="36" y="164" font-family="{SANS_FONT}" font-size="13.5" fill="{theme.text_muted}">Clean Architecture · Modular SPM · Streaming &amp; AI Tooling</text>
 
   <!-- Tech pills -->
@@ -275,7 +275,7 @@ def render_banner_svg(theme: ThemePalette) -> str:
     <tspan fill="{theme.code_keyword}">struct</tspan> <tspan fill="{theme.code_type}">HamidKia</tspan>: <tspan fill="{theme.code_type}">Sendable</tspan> {{
   </text>
   <text x="544" y="112" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
-    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> role = <tspan fill="{theme.code_string}">"iOS &amp; tvOS Engineer"</tspan>
+    &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> role = <tspan fill="{theme.code_string}">"iOS, iPadOS &amp; tvOS"</tspan>
   </text>
   <text x="544" y="134" font-family="{MONO_FONT}" font-size="11.8" fill="{theme.text_secondary}">
     &#160;&#160;<tspan fill="{theme.code_keyword}">let</tspan> stack = [<tspan fill="{theme.code_string}">"Swift 6"</tspan>, <tspan fill="{theme.code_string}">"SwiftUI"</tspan>]
@@ -343,7 +343,7 @@ def render_pillars_svg(theme: ThemePalette) -> str:
             theme.accent_swift,
             "tv",
             "Apple Platforms & Streaming",
-            "iOS · tvOS · macOS",
+            "iOS · iPadOS · tvOS · macOS",
             (
                 "Production Apple-ecosystem media & consumer apps",
                 "AVFoundation, HLS & hybrid playback pipelines",
